@@ -82,10 +82,9 @@ class Reader:
             True if entry should be accepted, False otherwise
         """
 
-        prefix = ["Category:", "Draft:", "File:", "Help:", "Main_Page", "Portal:", "Special:", "Talk:", "Template:", "Wikipedia:"]
-        names = ["Main_Page", "-"]
-
-        return not any(x for x in prefix if title.startswith(x)) and title not in names
+        # process() normalizes pageview titles to lowercase before aggregation.
+        prefixes = ("category:", "draft:", "file:", "help:", "portal:", "special:", "talk:", "template:", "wikipedia:")
+        return not title.startswith(prefixes) and title not in ("main_page", "-")
 
 
 class Views:
