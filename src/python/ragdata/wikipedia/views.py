@@ -82,10 +82,11 @@ class Reader:
             True if entry should be accepted, False otherwise
         """
 
-        prefix = ["Category:", "Draft:", "File:", "Help:", "Main_Page", "Portal:", "Special:", "Talk:", "Template:", "Wikipedia:"]
-        names = ["Main_Page", "-"]
+        prefix = ["category:", "draft:", "file:", "help:", "main_page", "portal:", "special:", "talk:", "template:", "wikipedia:"]
+        names = ["main_page", "-"]
 
-        return not any(x for x in prefix if title.startswith(x)) and title not in names
+        lower = title.lower()
+        return not any(x for x in prefix if lower.startswith(x)) and lower not in names
 
 
 class Views:
